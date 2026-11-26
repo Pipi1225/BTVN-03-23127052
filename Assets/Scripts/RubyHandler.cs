@@ -7,12 +7,17 @@ public class RubyHandler : MonoBehaviour
     private float x;
     private float y;
 
+    [Header("Health")]
+    [SerializeField] private int maxHealth = 5;
+    [SerializeField] private int currentHealth;
+
     private Rigidbody2D rb;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
+        currentHealth = maxHealth;
     }
 
     void Update()
@@ -26,5 +31,11 @@ public class RubyHandler : MonoBehaviour
         Vector2 position = rb.position + new Vector2(x, y) * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(position);
         // transform.Translate(new Vector3(x, y, 0) * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    public void ChangeHealth(int amount)
+    {
+        currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
+        Debug.Log(currentHealth + "/" + maxHealth);
     }
 }
