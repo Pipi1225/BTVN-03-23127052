@@ -28,7 +28,7 @@ public class RubyHandler : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
 
-        currentHealth = 1;
+        currentHealth = maxHealth;
         cogAmmo = 0;
         isInvincible = false;
     }
