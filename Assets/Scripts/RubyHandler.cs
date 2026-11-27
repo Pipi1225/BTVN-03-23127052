@@ -11,13 +11,17 @@ public class RubyHandler : MonoBehaviour
     [SerializeField] private int maxHealth = 5;
     [SerializeField] private int currentHealth;
 
+    [Header("Ammo")]
+    [SerializeField] private int cogAmmo;
+
     private Rigidbody2D rb;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
 
-        currentHealth = maxHealth;
+        currentHealth = 1;
+        cogAmmo = 0;
     }
 
     void Update()
@@ -37,5 +41,22 @@ public class RubyHandler : MonoBehaviour
     {
         currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);
         Debug.Log(currentHealth + "/" + maxHealth);
+    }
+
+    public void ChangeAmmo(int amount)
+    {
+        cogAmmo = Mathf.Clamp(cogAmmo + amount, 0, int.MaxValue);
+        Debug.Log("Ammo: " + cogAmmo);
+    }
+
+    void OnGUI()
+    {
+        GUIStyle style = new GUIStyle
+        {
+            fontSize = 30
+        };
+        style.normal.textColor = Color.white;
+        GUI.Label(new Rect(10, 10, 300, 60), "Health: " + currentHealth + "/" + maxHealth, style);
+        GUI.Label(new Rect(10, 45, 300, 40), "Ammo: " + cogAmmo, style);
     }
 }

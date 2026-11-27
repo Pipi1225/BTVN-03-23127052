@@ -6,7 +6,7 @@ public class HealthCollectibleHandler : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        Debug.Log("Object that entered the trigger : " + other);
+        // Debug.Log("Object that entered the trigger : " + other);
 
         if (other.CompareTag("Player"))
         {
