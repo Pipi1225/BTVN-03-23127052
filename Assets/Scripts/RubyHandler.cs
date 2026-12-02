@@ -4,6 +4,8 @@ public class RubyHandler : MonoBehaviour
 {
     [Header("Movement & Force")]
     [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private Vector2 moveForce;
+    [SerializeField] private Vector2 lookDirection = new Vector2(0, -1);
     private float x;
     private float y;
 
@@ -22,11 +24,13 @@ public class RubyHandler : MonoBehaviour
 
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
+    private Animator anim;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        anim = GetComponent<Animator>();
 
         currentHealth = maxHealth;
         cogAmmo = 0;
@@ -35,8 +39,19 @@ public class RubyHandler : MonoBehaviour
 
     void Update()
     {
-        x = Input.GetAxis("Horizontal");
-        y = Input.GetAxis("Vertical");
+        x = Input.GetAxisRaw("Horizontal");
+        y = Input.GetAxisRaw("Vertical");
+        moveForce = new Vector2(x, y);
+
+        if (!Mathf.Approximately(moveForce.x, 0f) || !Mathf.Approximately(moveForce.y, 0f))
+        {
+            lookDirection.Set(moveForce.x, moveForce.y);
+            lookDirection.Normalize();
+        }
+
+        anim.SetFloat("Look X", lookDirection.x);
+        anim.SetFloat("Look Y", lookDirection.y);
+        anim.SetFloat("Speed", moveForce.magnitude);
 
         if (isInvincible)
         {
@@ -54,7 +69,7 @@ public class RubyHandler : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector2 position = rb.position + new Vector2(x, y) * moveSpeed * Time.fixedDeltaTime;
+        Vector2 position = rb.position + moveForce.normalized * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(position);
         // transform.Translate(new Vector3(x, y, 0) * moveSpeed * Time.fixedDeltaTime);
     }
@@ -67,6 +82,8 @@ public class RubyHandler : MonoBehaviour
             {
                 return;
             }
+
+            anim.SetTrigger("Hit");
 
             isInvincible = true;
             invincibleTimer = invincibleTime;
