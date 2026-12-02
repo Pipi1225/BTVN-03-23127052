@@ -3,9 +3,9 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 3f;
+    [SerializeField] private readonly float moveSpeed = 3f;
     private enum Axis { X, Y }
-    [SerializeField] private Axis axis = Axis.X;
+    [SerializeField] private readonly Axis axis = Axis.X;
     [SerializeField] private int direction = 1;
 
     [Header("Timer")]
@@ -13,10 +13,12 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float timer;
 
     private Rigidbody2D rb;
+    private Animator anim;
 
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
 
         timer = changeTime;
     }
@@ -32,6 +34,17 @@ public class EnemyController : MonoBehaviour
             direction *= -1;
             timer = changeTime;
         }
+
+        if (axis == Axis.Y)
+        {
+            anim.SetFloat("Look X", 0);
+            anim.SetFloat("Look Y", direction);
+        }
+        else
+        {
+            anim.SetFloat("Look X", direction);
+            anim.SetFloat("Look Y", 0);
+        }
     }
 
     void FixedUpdate()
@@ -39,6 +52,7 @@ public class EnemyController : MonoBehaviour
         Vector2 movement = axis == Axis.X ? new Vector2(1, 0) : new Vector2(0, 1);
         Vector2 position = rb.position + moveSpeed * Time.fixedDeltaTime * movement * direction;
 
+        anim.SetFloat("Speed", movement.magnitude);
         rb.MovePosition(position);
         // transform.Translate(new Vector3(x, y, 0) * moveSpeed * Time.fixedDeltaTime);
     }
