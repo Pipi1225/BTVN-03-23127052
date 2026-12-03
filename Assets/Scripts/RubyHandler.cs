@@ -23,6 +23,7 @@ public class RubyHandler : MonoBehaviour
     [SerializeField] private float invincibleTimer;
     [SerializeField] private bool isInvincible;
     [SerializeField] [Range(0f, 1f)] private float invincibleAlpha = 0.45f;
+    [SerializeField] private ParticleSystem onHitEffect;
 
     private Rigidbody2D rb;
     private SpriteRenderer spriteRenderer;
@@ -108,6 +109,7 @@ public class RubyHandler : MonoBehaviour
             isInvincible = true;
             invincibleTimer = invincibleTime;
             SetAlpha(invincibleAlpha);
+            Instantiate(onHitEffect, rb.position, Quaternion.identity);
         }
 
         currentHealth = Mathf.Clamp(currentHealth + amount, 0, maxHealth);

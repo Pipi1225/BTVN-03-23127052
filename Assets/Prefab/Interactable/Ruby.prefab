@@ -193,6 +193,7 @@ MonoBehaviour:
   invincibleTimer: 0
   isInvincible: 0
   invincibleAlpha: 0.45
+  onHitEffect: {fileID: 3253174974418391110, guid: 02a4aa255f9ec1b4aab29bf0e0f5595b, type: 3}
 --- !u!95 &8070139833243032003
 Animator:
   serializedVersion: 7
