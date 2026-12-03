@@ -8,8 +8,7 @@ public class HostileHandler : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            var player = other.GetComponent<RubyHandler>();
-            if (player != null)
+            if (other.TryGetComponent<RubyHandler>(out var player))
             {
                 player.ChangeHealth(-damageValue);
             }
