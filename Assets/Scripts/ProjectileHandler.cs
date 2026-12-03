@@ -29,8 +29,8 @@ public class ProjectileHandler : MonoBehaviour
             {
                 enemy.Fix();
             }
-        }
 
-        Destroy(gameObject);
+            Destroy(gameObject);
+        }
     }
 }
