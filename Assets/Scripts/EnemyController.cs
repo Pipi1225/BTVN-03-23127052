@@ -3,9 +3,9 @@ using UnityEngine;
 public class EnemyController : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private readonly float moveSpeed = 3f;
+    [SerializeField] private float moveSpeed = 3f;
     private enum Axis { X, Y }
-    [SerializeField] private readonly Axis axis = Axis.X;
+    [SerializeField] private Axis axis = Axis.X;
     [SerializeField] private int direction = 1;
 
     [Header("Timer")]
@@ -73,6 +73,11 @@ public class EnemyController : MonoBehaviour
 
     public void Fix()
     {
+        if (isFixed)
+        {
+            return;
+        }
+
         Debug.Log("Enemy has been fixed.");
         anim.SetTrigger("Fixed");
         

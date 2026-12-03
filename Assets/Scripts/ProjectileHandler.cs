@@ -2,14 +2,17 @@ using UnityEngine;
 
 public class ProjectileHandler : MonoBehaviour
 {
-    [Header("Timer")]
+    [Header("Status")]
     [SerializeField] private float lifeTime = 5f;
+    [SerializeField] private bool hasHit = false;
 
     private Rigidbody2D rb;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        hasHit = false;
+        
         Destroy(gameObject, lifeTime);
     }
 
@@ -20,17 +23,43 @@ public class ProjectileHandler : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (hasHit) 
+        {
+            return;
+        }
+
         Debug.Log("Projectile Collision with " + other.gameObject);
 
         if (other.gameObject.CompareTag("Enemy"))
         {
-            var enemy = other.gameObject.GetComponent<EnemyController>();
-            if (enemy != null)
+            if (other.gameObject.TryGetComponent<EnemyController>(out var enemy))
             {
                 enemy.Fix();
             }
 
+            hasHit = true;
             Destroy(gameObject);
         }
+    }
+
+    void OnCollisionEnter2D(Collision2D other)
+    {
+        if (hasHit) 
+        {
+            return;
+        }
+        
+        Debug.Log("Projectile Collision with " + other.gameObject);
+
+        if (other.gameObject.CompareTag("Enemy"))
+        {
+            if (other.gameObject.TryGetComponent<EnemyController>(out var enemy))
+            {
+                enemy.Fix();
+            }
+        }
+
+        hasHit = true;
+        Destroy(gameObject);
     }
 }
