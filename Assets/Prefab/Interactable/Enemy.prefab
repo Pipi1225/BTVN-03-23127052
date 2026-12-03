@@ -18,7 +18,7 @@ GameObject:
   - component: {fileID: -7827068578130784601}
   m_Layer: 0
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -132,7 +132,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.018019438, y: 0.79468334}
+  m_Offset: {x: -0.018019438, y: 0.8940516}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
@@ -142,7 +142,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.75666285, y: 1.5967472}
+  m_Size: {x: 0.75666285, y: 1.7954837}
   m_EdgeRadius: 0
 --- !u!61 &5482950536120202058
 BoxCollider2D:
@@ -242,11 +242,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b9dae9a829813314ea207fb25cb11edc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  moveSpeed: 3
-  axis: 1
   direction: 1
   changeTime: 2.5
   timer: 0
+  danceTime: 4
+  danceTimer: 0
 --- !u!95 &-7827068578130784601
 Animator:
   serializedVersion: 7

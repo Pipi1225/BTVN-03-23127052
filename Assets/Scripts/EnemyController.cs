@@ -12,6 +12,9 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private float changeTime = 3f;
     [SerializeField] private float timer;
 
+    [Header("Fixing")]
+    [SerializeField] private bool isFixed = false;
+
     private Rigidbody2D rb;
     private Animator anim;
 
@@ -25,6 +28,11 @@ public class EnemyController : MonoBehaviour
 
     void Update()
     {
+        if (isFixed)
+        {
+            return;
+        }
+
         if (timer > 0)
         {
             timer -= Time.deltaTime;
@@ -49,11 +57,25 @@ public class EnemyController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isFixed)
+        {
+            return;
+        }
+
         Vector2 movement = axis == Axis.X ? new Vector2(1, 0) : new Vector2(0, 1);
         Vector2 position = rb.position + moveSpeed * Time.fixedDeltaTime * movement * direction;
 
         anim.SetFloat("Speed", movement.magnitude);
         rb.MovePosition(position);
         // transform.Translate(new Vector3(x, y, 0) * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    public void Fix()
+    {
+        Debug.Log("Enemy has been fixed.");
+        anim.SetTrigger("Fixed");
+        
+        isFixed = true;
+        rb.simulated = false;
     }
 }

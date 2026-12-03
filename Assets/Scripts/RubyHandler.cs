@@ -15,6 +15,8 @@ public class RubyHandler : MonoBehaviour
 
     [Header("Ammo")]
     [SerializeField] private int cogAmmo;
+    [SerializeField] private GameObject projectilePrefab;
+    [SerializeField] private float launchForce = 300f;
 
     [Header("Invincible Time")]
     [SerializeField] private float invincibleTime = 2f;
@@ -53,6 +55,12 @@ public class RubyHandler : MonoBehaviour
         anim.SetFloat("Look Y", lookDirection.y);
         anim.SetFloat("Speed", moveForce.magnitude);
 
+        if (Input.GetKeyDown(KeyCode.Space) && cogAmmo > 0)
+        {
+            Launch();
+            cogAmmo--;
+        }
+
         if (isInvincible)
         {
             if (invincibleTimer > 0)
@@ -72,6 +80,18 @@ public class RubyHandler : MonoBehaviour
         Vector2 position = rb.position + moveForce.normalized * moveSpeed * Time.fixedDeltaTime;
         rb.MovePosition(position);
         // transform.Translate(new Vector3(x, y, 0) * moveSpeed * Time.fixedDeltaTime);
+    }
+
+    void Launch()
+    {
+        GameObject projectileObject = Instantiate(projectilePrefab, rb.position + Vector2.up * 0.5f
+                                                    ,Quaternion.identity);
+
+        if (projectileObject.TryGetComponent<ProjectileHandler>(out var projectile))
+        {
+            projectile.Launch(lookDirection, launchForce);
+            anim.SetTrigger("Launch");
+        }
     }
 
     public void ChangeHealth(int amount)
