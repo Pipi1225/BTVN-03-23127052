@@ -14,6 +14,7 @@ public class EnemyController : MonoBehaviour
 
     [Header("Fixing")]
     [SerializeField] private bool isFixed = false;
+    [SerializeField] private ParticleSystem smokeEffect;
 
     private Rigidbody2D rb;
     private Animator anim;
@@ -77,5 +78,6 @@ public class EnemyController : MonoBehaviour
         
         isFixed = true;
         rb.simulated = false;
+        smokeEffect.Stop();
     }
 }
