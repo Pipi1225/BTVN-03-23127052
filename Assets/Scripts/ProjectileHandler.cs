@@ -5,6 +5,7 @@ public class ProjectileHandler : MonoBehaviour
     [Header("Status")]
     [SerializeField] private float lifeTime = 5f;
     [SerializeField] private bool hasHit = false;
+    [SerializeField] private ParticleSystem projectileHitEffect;
 
     private Rigidbody2D rb;
 
@@ -37,8 +38,7 @@ public class ProjectileHandler : MonoBehaviour
                 enemy.Fix();
             }
 
-            hasHit = true;
-            Destroy(gameObject);
+            DestroyProjectile();
         }
     }
 
@@ -59,6 +59,12 @@ public class ProjectileHandler : MonoBehaviour
             }
         }
 
+        DestroyProjectile();
+    }
+
+    void DestroyProjectile()
+    {
+        Instantiate(projectileHitEffect, rb.position, Quaternion.identity);
         hasHit = true;
         Destroy(gameObject);
     }
